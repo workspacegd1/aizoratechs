@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Aizora — Global Tech Agency | Apps · AI · Web · Design</title>
+<meta name="description" content="Aizora is a global tech agency building cutting-edge apps, websites, AI automation, and digital solutions for businesses worldwide."/>
+<meta name="keywords" content="tech agency, app development, AI automation, web development, chatbots, digital agency"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#f4f7ff;--sf:#fff;--s2:#eef1ff;--s3:#e4e9ff;--a:#1d6fef;--a2:#00a87a;--a3:#7c22f0;--a4:#d44f00;--a5:#c2185b;--text:#0d1117;--t2:#374151;--mu:#6b7280;--bd:rgba(29,111,239,.13);--b2:rgba(0,0,0,.07);--gw:rgba(29,111,239,.18);--sh:rgba(0,0,0,.1);--nv:rgba(244,247,255,.95);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:hidden;transition:background .4s,color .4s;line-height:1.6;}
+#spb{position:fixed;top:0;left:0;height:2.5px;background:linear-gradient(90deg,var(--a),var(--a2),var(--a3),var(--a4));z-index:9997;width:0%;transition:width .08s;box-shadow:0 0 8px var(--a);}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:.9rem 5rem;background:var(--nv);backdrop-filter:blur(28px);border-bottom:1px solid var(--bd);transition:padding .3s,background .3s;}
+nav.sc{padding:.6rem 5rem;}
+.nl{display:flex;align-items:center;gap:.7rem;}
+.nl img{height:34px;transition:filter .3s;}
+.nl .ltxt{font-family:"Syne",sans-serif;font-size:1.4rem;font-weight:800;letter-spacing:-.02em;color:var(--text);}
+.nm{display:flex;gap:1.8rem;list-style:none;align-items:center;}
+.nm a{color:var(--mu);text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;transition:color .2s;position:relative;}
+.nm a::after{content:"";position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--a);transition:width .3s;}
+.nm a:hover{color:var(--text);} .nm a:hover::after{width:100%;}
+.nr{display:flex;align-items:center;gap:.6rem;}
+.ncta{background:linear-gradient(135deg,var(--a),#1d4ed8)!important;color:#fff!important;padding:.4rem 1.2rem;border-radius:6px;font-size:.78rem!important;font-weight:600!important;box-shadow:0 0 16px var(--gw);transition:transform .2s,box-shadow .2s!important;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;}
+.ncta:hover{transform:translateY(-1px);box-shadow:0 0 30px var(--gw);}
+.ncta::after{display:none!important;}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hbg span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s;}
+.mm{position:fixed;inset:0;background:rgba(244,247,255,.97);backdrop-filter:blur(24px);z-index:998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);}
+.mm.open{transform:translateX(0);}
+.mm a{font-family:"Syne",sans-serif;font-size:2rem;font-weight:800;color:var(--text);text-decoration:none;transition:color .2s;}
+.mm a:hover{color:var(--a);}
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:9rem 2rem 5rem;position:relative;z-index:2;overflow:hidden;}
+.hgr{position:absolute;inset:0;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 65% at 50% 50%,black 0%,transparent 100%);pointer-events:none;}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;}
+.ob1{width:600px;height:600px;background:rgba(29,111,239,.09);top:-150px;left:-120px;animation:ob1 11s ease-in-out infinite;}
+.ob2{width:450px;height:450px;background:rgba(124,34,240,.08);bottom:-80px;right:-80px;animation:ob2 14s ease-in-out infinite;}
+.ob3{width:320px;height:320px;background:rgba(0,168,122,.06);top:35%;left:58%;animation:ob3 9s ease-in-out infinite;}
+@keyframes ob1{0%,100%{transform:translate(0,0)}50%{transform:translate(55px,40px)}}
+@keyframes ob2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-50px)}}
+@keyframes ob3{0%,100%{transform:translate(0,0)}50%{transform:translate(22px,-22px)}}
+.hbadge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(29,111,239,.07);border:1px solid rgba(29,111,239,.2);border-radius:100px;padding:.3rem .9rem;font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--a);margin-bottom:1.6rem;animation:fup .8s ease both;}
+.bdot{width:5px;height:5px;background:var(--a2);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.htit{font-family:"Syne",sans-serif;font-size:clamp(3rem,8vw,7rem);font-weight:800;line-height:.92;letter-spacing:-.045em;margin-bottom:1.4rem;}
+.htit .st{display:block;animation:fup .9s ease .08s both;}
+.htit .tw{display:block;min-height:1.05em;animation:fup .9s ease .18s both;}
+.gr{background:linear-gradient(135deg,var(--a) 0%,var(--a2) 45%,var(--a3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200%;animation:shim 4s linear infinite;}
+@keyframes shim{0%{background-position:0%}100%{background-position:200%}}
+.hsub{font-size:clamp(.9rem,1.8vw,1.1rem);color:var(--mu);max-width:600px;margin:0 auto 2.6rem;font-weight:400;animation:fup .9s ease .28s both;line-height:1.8;}
+.hbts{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;animation:fup .9s ease .38s both;}
+.bp{display:inline-flex;align-items:center;gap:.45rem;background:linear-gradient(135deg,var(--a),#1d4ed8);color:#fff;padding:.78rem 1.8rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:.88rem;transition:transform .2s,box-shadow .2s;box-shadow:0 0 25px var(--gw);}
+.bp:hover{transform:translateY(-2px);box-shadow:0 0 42px var(--gw);}
+.bo{display:inline-flex;align-items:center;gap:.45rem;border:1.5px solid var(--b2);color:var(--text);padding:.78rem 1.8rem;border-radius:8px;text-decoration:none;font-weight:500;font-size:.88rem;background:var(--sf);transition:all .2s;}
+.bo:hover{border-color:var(--a);background:var(--s2);transform:translateY(-2px);}
+@keyframes fup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+/* Float cards */
+.fc{position:absolute;background:rgba(255,255,255,.9);border:1px solid var(--b2);border-radius:11px;padding:.7rem 1.1rem;font-size:.75rem;pointer-events:none;backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,.08);}
+.fc1{top:22%;right:6%;animation:fcf 6s ease-in-out infinite;}
+.fc2{bottom:25%;right:4%;animation:fcf 7s ease-in-out 1.2s infinite;}
+.fc3{top:38%;left:4%;animation:fcf 5s ease-in-out .6s infinite;}
+.fc4{bottom:28%;left:5%;animation:fcf 8s ease-in-out 2s infinite;}
+@keyframes fcf{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fcl{color:var(--mu);font-family:"JetBrains Mono",monospace;font-size:.58rem;margin-bottom:.18rem;}
+.fcv{font-weight:700;color:var(--a2);font-size:.8rem;}
+.scroll-hint{position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;opacity:.35;animation:fup 1s ease 1.4s both;}
+.shl{width:1px;height:50px;background:linear-gradient(to bottom,var(--a),transparent);animation:sp 2s ease-in-out infinite;}
+@keyframes sp{0%,100%{transform:scaleY(1);opacity:.5}50%{transform:scaleY(.55);opacity:.15}}
+/* LOGOS */
+#logos{position:relative;z-index:2;background:var(--sf);border-top:1px solid var(--b2);border-bottom:1px solid var(--b2);padding:2.2rem 5rem;}
+.ll{font-size:.65rem;font-family:"JetBrains Mono",monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);text-align:center;margin-bottom:1.5rem;}
+.lt{display:flex;gap:3rem;align-items:center;justify-content:center;flex-wrap:wrap;}
+.li{opacity:.5;transition:opacity .3s;filter:grayscale(.3);display:flex;align-items:center;gap:.45rem;font-family:"Syne",sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:-.02em;cursor:default;}
+.li:hover{opacity:.9;filter:grayscale(0);}
+/* STATS */
+.stb{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);}
+.sti{padding:2.5rem 1.5rem;text-align:center;border-right:1px solid var(--b2);border-bottom:1px solid var(--b2);transition:background .3s;position:relative;overflow:hidden;}
+.sti:last-child{border-right:none;}
+.sti:hover{background:var(--sf);}
+.sn{font-family:"Syne",sans-serif;font-size:2.4rem;font-weight:800;background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;line-height:1;}
+.sl{font-size:.72rem;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-top:.35rem;}
+/* SECTIONS */
+section{position:relative;z-index:2;}
+.sp{padding:6.5rem 5rem;}
+.ct{max-width:1300px;margin:0 auto;}
+.stg{font-family:"JetBrains Mono",monospace;font-size:.67rem;color:var(--a);text-transform:uppercase;letter-spacing:.15em;margin-bottom:.8rem;display:flex;align-items:center;gap:.65rem;}
+.stg::before{content:"";width:1.8rem;height:1px;background:var(--a);}
+.sti2{font-family:"Syne",sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;line-height:1.04;letter-spacing:-.03em;margin-bottom:1rem;}
+.ss{color:var(--mu);font-size:.92rem;max-width:480px;line-height:1.8;}
+.tc .stg{justify-content:center;}.tc .stg::before{display:none;}.tc .ss{margin:0 auto;}.tc{text-align:center;}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease;}
+.rl{opacity:0;transform:translateX(-34px);transition:opacity .7s ease,transform .7s ease;}
+.rr{opacity:0;transform:translateX(34px);transition:opacity .7s ease,transform .7s ease;}
+.rv.vs,.rl.vs,.rr.vs{opacity:1;transform:translate(0);}
+/* SERVICES */
+#services{background:var(--bg);}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--b2);border:1px solid var(--b2);border-radius:18px;overflow:hidden;}
+.sc{background:var(--sf);padding:2.2rem;transition:background .3s;position:relative;overflow:hidden;cursor:pointer;}
+.sc::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--cc,rgba(29,111,239,.06)),transparent);opacity:0;transition:opacity .35s;}
+.sc:hover::before{opacity:1;}.sc:hover{background:var(--s2);}
+.si{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;font-size:1.35rem;background:var(--s2);border:1px solid var(--b2);transition:transform .3s;}
+.sc:hover .si{transform:scale(1.12) rotate(-6deg);}
+.sn2{font-family:"Syne",sans-serif;font-size:1rem;font-weight:700;margin-bottom:.5rem;}
+.sd{color:var(--mu);font-size:.83rem;line-height:1.72;}
+.sp2{display:inline-flex;align-items:center;gap:.35rem;margin-top:.9rem;font-size:.68rem;font-family:"JetBrains Mono",monospace;color:var(--a2);background:rgba(0,168,122,.07);border:1px solid rgba(0,168,122,.16);padding:.18rem .6rem;border-radius:4px;}
+.stgs{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.8rem;}
+.tg{font-size:.62rem;padding:.14rem .48rem;border-radius:3px;background:var(--s3);border:1px solid var(--b2);color:var(--mu);font-family:"JetBrains Mono",monospace;}
+.sa{position:absolute;bottom:1.5rem;right:1.5rem;opacity:0;transform:translate(-4px,4px);transition:all .3s;color:var(--a);}
+.sc:hover .sa{opacity:1;transform:translate(0);}
+.sbg{position:absolute;top:1.1rem;right:1.1rem;font-size:.58rem;font-weight:700;font-family:"JetBrains Mono",monospace;padding:.16rem .5rem;border-radius:3px;text-transform:uppercase;letter-spacing:.05em;}
+.hot{background:rgba(212,79,0,.1);color:var(--a4);border:1px solid rgba(212,79,0,.18);}
+.new{background:rgba(124,34,240,.1);color:var(--a3);border:1px solid rgba(124,34,240,.18);}
+.usd{background:rgba(0,168,122,.08);color:var(--a2);border:1px solid rgba(0,168,122,.16);}
+/* MARKETS */
+#markets{background:var(--sf);}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.mc{background:var(--bg);border:1px solid var(--b2);border-radius:14px;padding:1.8rem;position:relative;overflow:hidden;transition:transform .3s,border-color .3s;}
+.mc::before{content:"";position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,var(--c1,var(--a)),var(--c2,var(--a2)));}
+.mc:hover{transform:translateY(-4px);border-color:rgba(29,111,239,.25);}
+.mf{font-size:1.8rem;margin-bottom:.7rem;}
+.mn2{font-family:"Syne",sans-serif;font-size:1rem;font-weight:800;margin-bottom:.3rem;}
+.md{font-size:.8rem;color:var(--mu);line-height:1.7;}
+.mr{position:absolute;top:1.3rem;right:1.3rem;font-family:"Syne",sans-serif;font-size:1rem;font-weight:800;color:var(--a2);}
+.mts{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.9rem;}
+.mt{font-size:.62rem;padding:.15rem .48rem;border-radius:3px;background:var(--sf);border:1px solid var(--b2);color:var(--t2);font-family:"JetBrains Mono",monospace;}
+/* VIRAL IDEAS */
+#viral{background:var(--bg);}
+.vg{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;}
+.vc{background:var(--sf);border:1px solid var(--b2);border-radius:14px;padding:1.8rem;transition:transform .3s,border-color .3s;position:relative;overflow:hidden;}
+.vc:hover{transform:translateY(-3px);border-color:rgba(29,111,239,.25);}
+.vcat{font-family:"JetBrains Mono",monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;padding:.2rem .55rem;border-radius:3px;display:inline-block;font-weight:600;}
+.appc{background:rgba(29,111,239,.08);color:var(--a);border:1px solid rgba(29,111,239,.15);}
+.aicat{background:rgba(124,34,240,.08);color:var(--a3);border:1px solid rgba(124,34,240,.15);}
+.webc{background:rgba(0,168,122,.08);color:var(--a2);border:1px solid rgba(0,168,122,.15);}
+.vn2{font-family:"Syne",sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:.4rem;line-height:1.3;}
+.vd{font-size:.8rem;color:var(--mu);line-height:1.7;}
+.vmts{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.9rem;}
+/* MAGNETS */
+#magnets{background:var(--sf);}
+.lmg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.lmc{background:var(--bg);border:1px solid var(--b2);border-radius:14px;padding:2rem;text-align:center;transition:transform .3s,border-color .3s;cursor:pointer;position:relative;overflow:hidden;}
+.lmc::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(29,111,239,.03),transparent);opacity:0;transition:opacity .3s;}
+.lmc:hover::before{opacity:1;}.lmc:hover{transform:translateY(-4px);border-color:rgba(29,111,239,.25);}
+.lmii{font-size:2.5rem;margin-bottom:.8rem;}
+.lmn{font-family:"Syne",sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:.4rem;}
+.lmd{font-size:.8rem;color:var(--mu);line-height:1.7;margin-bottom:1rem;}
+.lmb{display:inline-flex;align-items:center;gap:.35rem;background:linear-gradient(135deg,var(--a),#1d4ed8);color:#fff;padding:.5rem 1.1rem;border-radius:6px;font-size:.75rem;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 0 20px var(--gw);}
+.lmc:hover .lmb{transform:translateY(-2px);box-shadow:0 0 32px var(--gw);}
+/* PROCESS */
+#process{background:var(--bg);}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--b2);border:1px solid var(--b2);border-radius:18px;overflow:hidden;}
+.pc{background:var(--sf);padding:2rem;position:relative;transition:background .3s;}
+.pc:hover{background:var(--s2);}
+.pn{position:absolute;top:1.2rem;right:1.2rem;font-family:"Syne",sans-serif;font-size:3rem;font-weight:800;color:var(--s3);line-height:1;}
+.pii{font-size:2rem;margin-bottom:.8rem;}
+.pn2{font-family:"Syne",sans-serif;font-size:.95rem;font-weight:800;margin-bottom:.4rem;}
+.pd{font-size:.78rem;color:var(--mu);line-height:1.7;}
+/* TESTIMONIALS */
+#testi{background:var(--sf);}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.tc2{background:var(--bg);border:1px solid var(--b2);border-radius:14px;padding:1.8rem;position:relative;transition:transform .3s,border-color .3s;cursor:pointer;}
+.tc2:hover{transform:translateY(-3px);border-color:rgba(29,111,239,.25);}
+.tq{font-size:.82rem;color:var(--t2);line-height:1.7;margin-bottom:1.2rem;}
+.ta{display:flex;align-items:center;gap:.8rem;}
+.tav{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;color:#fff;}
+.tan{font-family:"Syne",sans-serif;font-size:.85rem;font-weight:700;margin-bottom:.1rem;}
+.tar{font-size:.7rem;color:var(--mu);}
+.trt{position:absolute;top:1.2rem;right:1.2rem;color:#fbbf24;font-size:.9rem;}
+/* CTA */
+#cta{background:linear-gradient(135deg,#1d6fef 0%,#00a87a 100%);color:#fff;text-align:center;}
+.cw{max-width:700px;margin:0 auto;}
+.ctit{font-family:"Syne",sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1.1;margin-bottom:1rem;}
+.cs{font-size:1rem;opacity:.92;line-height:1.7;margin-bottom:2.2rem;}
+.cemail{display:flex;gap:.6rem;max-width:520px;margin:0 auto 1.5rem;flex-wrap:wrap;justify-content:center;}
+.ei{flex:1;min-width:240px;padding:.85rem 1.2rem;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font-size:.88rem;outline:none;backdrop-filter:blur(16px);}
+.ei::placeholder{color:rgba(255,255,255,.6);}
+.esub{padding:.85rem 2rem;background:#fff;color:var(--a);border-radius:8px;font-weight:700;font-size:.88rem;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.esub:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.18);}
+.em{font-size:.8rem;margin-top:.5rem;opacity:.9;}
+.csoc{display:flex;gap:.8rem;justify-content:center;margin-top:1.8rem;}
+.csl{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-size:1.05rem;transition:background .2s,transform .2s;backdrop-filter:blur(8px);}
+.csl:hover{background:rgba(255,255,255,.25);transform:translateY(-2px);}
+/* FOOTER */
+footer{position:relative;z-index:2;background:var(--sf);border-top:1px solid var(--b2);padding:3.5rem 5rem 2rem;}
+.fg{display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.fch{font-family:"Syne",sans-serif;font-size:.8rem;font-weight:800;margin-bottom:.8rem;letter-spacing:.02em;}
+.fch2{font-family:"Syne",sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem;}
+.fch2 img{height:28px;}
+.fcp{font-size:.8rem;color:var(--mu);line-height:1.7;margin-bottom:.9rem;}
+.fch4{font-family:"Syne",sans-serif;font-size:.8rem;font-weight:700;margin-bottom:.7rem;letter-spacing:.02em;color:var(--text);}
+.ful{list-style:none;}
+.ful li{margin-bottom:.45rem;}
+.ful a{color:var(--mu);text-decoration:none;font-size:.8rem;transition:color .2s;}
+.ful a:hover{color:var(--a);}
+.fb{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid var(--b2);font-size:.76rem;color:var(--mu);flex-wrap:wrap;gap:.8rem;}
+.fst{display:flex;align-items:center;gap:.4rem;}
+.fsd{width:6px;height:6px;border-radius:50%;background:var(--a2);animation:pulse 2s infinite;}
+/* RESPONSIVE */
+@media(max-width:1024px){
+nav{padding:.9rem 2rem;}nav.sc{padding:.6rem 2rem;}
+.sp{padding:5rem 2rem;}
+.sgrid{grid-template-columns:repeat(2,1fr);}
+.mg{grid-template-columns:repeat(2,1fr);}
+.pg{grid-template-columns:repeat(2,1fr);}
+.tgrid{grid-template-columns:repeat(2,1fr);}
+.stb{grid-template-columns:repeat(3,1fr);}
+.fg{grid-template-columns:1fr 1fr;gap:2rem;}
+footer{padding:3rem 2rem 1.5rem;}
+#logos{padding:2rem 2rem;}
+}
+@media(max-width:768px){
+.nm{display:none;}
+.hbg{display:flex;}
+.sgrid{grid-template-columns:1fr;}
+.mg{grid-template-columns:1fr;}
+.vg{grid-template-columns:1fr;}
+.lmg{grid-template-columns:1fr;}
+.pg{grid-template-columns:1fr;}
+.tgrid{grid-template-columns:1fr;}
+.stb{grid-template-columns:repeat(2,1fr);}
+.sti{padding:2rem 1rem;}
+.fc{display:none;}
+.cemail{flex-direction:column;}
+.ei{min-width:100%;}
+.fg{grid-template-columns:1fr;gap:1.5rem;}
+}
+</style>
+</head>
+<body>
+<div id="spb"></div>
+<nav id="mn">
+<div class="nl">
+<svg width="34" height="34" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<polygon points="30,20 50,60 10,60" fill="#1d6fef"/>
+<text x="60" y="68" font-family="Syne, sans-serif" font-size="42" font-weight="800" fill="#0d1117">A</text>
+</svg>
+<span class="ltxt">AIZORA</span>
+</div>
+<ul class="nm">
+<li><a href="#services">Services</a></li>
+<li><a href="#markets">Markets</a></li>
+<li><a href="#process">Process</a></li>
+<li><a href="#testi">Reviews</a></li>
+<li><a href="#cta" class="ncta">Start Your Project →</a></li>
+</ul>
+<div class="nr">
+<div class="hbg" onclick="tM()">
+<span></span><span></span><span></span>
+</div>
+</div>
+</nav>
+<div class="mm" id="mmenu">
+<a href="#services" onclick="cM()">Services</a>
+<a href="#markets" onclick="cM()">Markets</a>
+<a href="#process" onclick="cM()">Process</a>
+<a href="#testi" onclick="cM()">Reviews</a>
+<a href="#cta" onclick="cM()">Start Project</a>
+</div>
+<section id="hero">
+<div class="hgr"></div>
+<div class="orb ob1"></div>
+<div class="orb ob2"></div>
+<div class="orb ob3"></div>
+<div class="fc fc1"><div class="fcl">Active Projects</div><div class="fcv">24+</div></div>
+<div class="fc fc2"><div class="fcl">Clients Worldwide</div><div class="fcv">12+ Countries</div></div>
+<div class="fc fc3"><div class="fcl">Tech Stack</div><div class="fcv">50+ Tools</div></div>
+<div class="fc fc4"><div class="fcl">Delivery Speed</div><div class="fcv">2-8 Weeks</div></div>
+<div class="hbadge rv"><span class="bdot"></span>Building Tomorrow's Tech Today</div>
+<h1 class="htit"><span class="st">We Build Your</span><span class="gr tw" id="tw">Digital Future</span></h1>
+<p class="hsub rv">Transforming visionary ideas into powerful digital solutions. From AI-powered apps to cutting-edge websites, we craft technology that drives real business growth.</p>
+<div class="hbts rv">
+<a href="#cta" class="bp">Get Free Quote →</a>
+<a href="#services" class="bo">Explore Services</a>
+</div>
+<div class="scroll-hint"><div class="shl"></div></div>
+</section>
+
+<section id="logos">
+<div class="ll">Trusted Technology Partners</div>
+<div class="lt">
+<div class="li">🚀 React</div>
+<div class="li">⚡ Next.js</div>
+<div class="li">🎨 Figma</div>
+<div class="li">🤖 OpenAI</div>
+<div class="li">☁️ AWS</div>
+<div class="li">📱 Flutter</div>
+</div>
+</section>
+
+<div class="stb">
+<div class="sti"><span class="sn" data-c="50">0</span><div class="sl">Projects Delivered</div></div>
+<div class="sti"><span class="sn" data-c="12">0</span><span class="sn" style="font-size:1.8rem;display:inline;margin-left:.1rem;">+</span><div class="sl">Countries Served</div></div>
+<div class="sti"><span class="sn" data-c="98">0</span><span class="sn" style="font-size:1.8rem;display:inline;margin-left:.1rem;">%</span><div class="sl">Client Satisfaction</div></div>
+<div class="sti"><span class="sn" data-c="24">0</span><div class="sl">Active Clients</div></div>
+<div class="sti"><span class="sn" data-c="8">0</span><div class="sl">Team Experts</div></div>
+</div>
+
+<section id="services" class="sp">
+<div class="ct">
+<div class="tc rv">
+<div class="stg">Our Services</div>
+<h2 class="sti2">Comprehensive Tech Solutions</h2>
+<p class="ss">From concept to deployment, we deliver full-stack technology solutions that scale with your business ambitions.</p>
+</div>
+<div class="sgrid rv" style="margin-top:3rem;">
+<div class="sc" style="--cc:rgba(29,111,239,.06);">
+<div class="sbg hot">Popular</div>
+<div class="si">📱</div>
+<h3 class="sn2">Mobile App Development</h3>
+<p class="sd">Native iOS & Android apps, cross-platform Flutter solutions, and progressive web apps that users love.</p>
+<div class="stgs">
+<span class="tg">iOS</span>
+<span class="tg">Android</span>
+<span class="tg">Flutter</span>
+<span class="tg">React Native</span>
+</div>
+<div class="sp2">→ From $5,000</div>
+<div class="sa">→</div>
+</div>
+<div class="sc" style="--cc:rgba(124,34,240,.06);">
+<div class="sbg new">Trending</div>
+<div class="si">🤖</div>
+<h3 class="sn2">AI Automation & Integration</h3>
+<p class="sd">Custom AI solutions, GPT integration, workflow automation, and intelligent chatbots to streamline your operations.</p>
+<div class="stgs">
+<span class="tg">OpenAI</span>
+<span class="tg">LangChain</span>
+<span class="tg">Claude</span>
+<span class="tg">Gemini</span>
+</div>
+<div class="sp2">→ From $3,000</div>
+<div class="sa">→</div>
+</div>
+<div class="sc" style="--cc:rgba(0,168,122,.06);">
+<div class="sbg usd">Fast Delivery</div>
+<div class="si">🌐</div>
+<h3 class="sn2">Web Development</h3>
+<p class="sd">Lightning-fast websites, web applications, and landing pages built with modern frameworks and best practices.</p>
+<div class="stgs">
+<span class="tg">Next.js</span>
+<span class="tg">React</span>
+<span class="tg">Node.js</span>
+<span class="tg">Tailwind</span>
+</div>
+<div class="sp2">→ From $2,500</div>
+<div class="sa">→</div>
+</div>
+<div class="sc" style="--cc:rgba(29,111,239,.06);">
+<div class="si">💬</div>
+<h3 class="sn2">Chatbots & Voice AI</h3>
+<p class="sd">Intelligent conversational interfaces for customer support, sales automation, and voice-enabled applications.</p>
+<div class="stgs">
+<span class="tg">Voiceflow</span>
+<span class="tg">Rasa</span>
+<span class="tg">Dialogflow</span>
+<span class="tg">WhatsApp</span>
+</div>
+<div class="sp2">→ From $2,000</div>
+<div class="sa">→</div>
+</div>
+<div class="sc" style="--cc:rgba(212,79,0,.06);">
+<div class="si">🛒</div>
+<h3 class="sn2">E-Commerce Solutions</h3>
+<p class="sd">Full-featured online stores with payment integration, inventory management, and conversion optimization.</p>
+<div class="stgs">
+<span class="tg">Shopify</span>
+<span class="tg">WooCommerce</span>
+<span class="tg">Stripe</span>
+<span class="tg">PayPal</span>
+</div>
+<div class="sp2">→ From $4,000</div>
+<div class="sa">→</div>
+</div>
+<div class="sc" style="--cc:rgba(124,34,240,.06);">
+<div class="si">⚙️</div>
+<h3 class="sn2">SaaS Development</h3>
+<p class="sd">Build scalable software-as-a-service products with subscription billing, multi-tenancy, and cloud infrastructure.</p>
+<div class="stgs">
+<span class="tg">AWS</span>
+<span class="tg">PostgreSQL</span>
+<span class="tg">Redis</span>
+<span class="tg">Docker</span>
+</div>
+<div class="sp2">→ Custom Quote</div>
+<div class="sa">→</div>
+</div>
+<div class="sc" style="--cc:rgba(0,168,122,.06);">
+<div class="si">🎨</div>
+<h3 class="sn2">UI/UX Design</h3>
+<p class="sd">Beautiful, user-centered design systems that enhance engagement and drive conversions across all devices.</p>
+<div class="stgs">
+<span class="tg">Figma</span>
+<span class="tg">Sketch</span>
+<span class="tg">Adobe XD</span>
+<span class="tg">Prototyping</span>
+</div>
+<div class="sp2">→ From $1,500</div>
+<div class="sa">→</div>
+</div>
+<div class="sc" style="--cc:rgba(29,111,239,.06);">
+<div class="si">📊</div>
+<h3 class="sn2">Data & Analytics</h3>
+<p class="sd">Business intelligence dashboards, data visualization, and analytics integration to drive informed decisions.</p>
+<div class="stgs">
+<span class="tg">Tableau</span>
+<span class="tg">PowerBI</span>
+<span class="tg">Python</span>
+<span class="tg">SQL</span>
+</div>
+<div class="sp2">→ From $3,500</div>
+<div class="sa">→</div>
+</div>
+<div class="sc" style="--cc:rgba(212,79,0,.06);">
+<div class="si">🔐</div>
+<h3 class="sn2">Security & DevOps</h3>
+<p class="sd">Enterprise-grade security audits, CI/CD pipelines, cloud infrastructure setup, and monitoring solutions.</p>
+<div class="stgs">
+<span class="tg">GitHub</span>
+<span class="tg">Jenkins</span>
+<span class="tg">Kubernetes</span>
+<span class="tg">Terraform</span>
+</div>
+<div class="sp2">→ From $2,500</div>
+<div class="sa">→</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="markets" class="sp">
+<div class="ct">
+<div class="rl">
+<div class="stg">Global Reach</div>
+<h2 class="sti2">We Serve Clients Worldwide</h2>
+<p class="ss">From Silicon Valley startups to Dubai enterprises, we deliver world-class tech solutions across continents.</p>
+</div>
+<div class="mg rl" style="margin-top:3rem;">
+<div class="mc" style="--c1:#1d6fef;--c2:#00a87a;">
+<div class="mr">🇺🇸</div>
+<div class="mf">🗽</div>
+<h3 class="mn2">United States</h3>
+<p class="md">Silicon Valley startups, NYC enterprises, and coast-to-coast businesses trust us with their digital transformation.</p>
+<div class="mts">
+<span class="mt">SaaS</span>
+<span class="mt">FinTech</span>
+<span class="mt">E-Commerce</span>
+</div>
+</div>
+<div class="mc" style="--c1:#7c22f0;--c2:#1d6fef;">
+<div class="mr">🇬🇧</div>
+<div class="mf">🏛️</div>
+<h3 class="mn2">United Kingdom</h3>
+<p class="md">London's financial district to Edinburgh's tech scene, we power UK businesses with cutting-edge solutions.</p>
+<div class="mts">
+<span class="mt">FinTech</span>
+<span class="mt">Healthcare</span>
+<span class="mt">Education</span>
+</div>
+</div>
+<div class="mc" style="--c1:#d44f00;--c2:#c2185b;">
+<div class="mr">🇦🇪</div>
+<div class="mf">🏜️</div>
+<h3 class="mn2">UAE & Middle East</h3>
+<p class="md">Serving Dubai's booming tech ecosystem with enterprise solutions built for the future of business.</p>
+<div class="mts">
+<span class="mt">Real Estate</span>
+<span class="mt">Hospitality</span>
+<span class="mt">Retail</span>
+</div>
+</div>
+<div class="mc" style="--c1:#00a87a;--c2:#1d6fef;">
+<div class="mr">🇮🇳</div>
+<div class="mf">🕉️</div>
+<h3 class="mn2">India</h3>
+<p class="md">From Bangalore to Mumbai, partnering with India's fastest-growing startups and established enterprises.</p>
+<div class="mts">
+<span class="mt">EdTech</span>
+<span class="mt">E-Commerce</span>
+<span class="mt">SaaS</span>
+</div>
+</div>
+<div class="mc" style="--c1:#c2185b;--c2:#7c22f0;">
+<div class="mr">🇨🇦</div>
+<div class="mf">🍁</div>
+<h3 class="mn2">Canada</h3>
+<p class="md">Toronto, Vancouver, Montreal - helping Canadian businesses scale with innovative digital products.</p>
+<div class="mts">
+<span class="mt">HealthTech</span>
+<span class="mt">FinTech</span>
+<span class="mt">AI/ML</span>
+</div>
+</div>
+<div class="mc" style="--c1:#1d6fef;--c2:#00a87a;">
+<div class="mr">🌏</div>
+<div class="mf">🌐</div>
+<h3 class="mn2">Global</h3>
+<p class="md">Australia, Singapore, Germany, France - we work with clients across 12+ countries and counting.</p>
+<div class="mts">
+<span class="mt">All Industries</span>
+<span class="mt">Remote-First</span>
+<span class="mt">24/7 Support</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="viral" class="sp">
+<div class="ct">
+<div class="tc rv">
+<div class="stg">Creative Excellence</div>
+<h2 class="sti2">Ideas That Drive Results</h2>
+<p class="ss">Our portfolio of successful projects across apps, AI, and web platforms that generated real impact.</p>
+</div>
+<div class="vg rv" style="margin-top:3rem;">
+<div class="vc">
+<span class="vcat appc">Mobile App</span>
+<h3 class="vn2">Fitness Tracking App with AI Coach</h3>
+<p class="vd">Built a personalized fitness app with AI-powered workout recommendations, achieving 50K downloads in 3 months.</p>
+<div class="vmts">
+<span class="tg">Flutter</span>
+<span class="tg">Firebase</span>
+<span class="tg">ML Kit</span>
+<span class="tg">OpenAI</span>
+</div>
+</div>
+<div class="vc">
+<span class="vcat aicat">AI Automation</span>
+<h3 class="vn2">Customer Support Chatbot (98% Satisfaction)</h3>
+<p class="vd">Intelligent chatbot handling 10K+ queries monthly, reducing support costs by 70% while improving response time.</p>
+<div class="vmts">
+<span class="tg">GPT-4</span>
+<span class="tg">LangChain</span>
+<span class="tg">WhatsApp</span>
+<span class="tg">Telegram</span>
+</div>
+</div>
+<div class="vc">
+<span class="vcat webc">Web App</span>
+<h3 class="vn2">SaaS Project Management Platform</h3>
+<p class="vd">Full-featured project management tool serving 500+ businesses with real-time collaboration and analytics.</p>
+<div class="vmts">
+<span class="tg">Next.js</span>
+<span class="tg">PostgreSQL</span>
+<span class="tg">Stripe</span>
+<span class="tg">AWS</span>
+</div>
+</div>
+<div class="vc">
+<span class="vcat appc">E-Commerce</span>
+<h3 class="vn2">Fashion Store with AR Try-On</h3>
+<p class="vd">Revolutionary e-commerce platform with augmented reality features, driving 3x conversion rates.</p>
+<div class="vmts">
+<span class="tg">Shopify</span>
+<span class="tg">AR.js</span>
+<span class="tg">3D Models</span>
+<span class="tg">Payment</span>
+</div>
+</div>
+<div class="vc">
+<span class="vcat aicat">Voice AI</span>
+<h3 class="vn2">Voice-Powered Restaurant Booking</h3>
+<p class="vd">Natural language voice assistant for restaurant reservations, processing 1000+ bookings weekly.</p>
+<div class="vmts">
+<span class="tg">Dialogflow</span>
+<span class="tg">Twilio</span>
+<span class="tg">Calendar API</span>
+<span class="tg">SMS</span>
+</div>
+</div>
+<div class="vc">
+<span class="vcat webc">Web Design</span>
+<h3 class="vn2">Real Estate Portal (5M+ Views)</h3>
+<p class="vd">Modern property listing platform with advanced search, 3D tours, and lead generation that converted 15%.</p>
+<div class="vmts">
+<span class="tg">React</span>
+<span class="tg">Maps API</span>
+<span class="tg">CRM</span>
+<span class="tg">Analytics</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="magnets" class="sp">
+<div class="ct">
+<div class="tc rr">
+<div class="stg">Free Resources</div>
+<h2 class="sti2">Start Building Today</h2>
+<p class="ss">Download our free guides, templates, and resources to kickstart your digital transformation journey.</p>
+</div>
+<div class="lmg rr" style="margin-top:3rem;">
+<div class="lmc">
+<div class="lmii">📘</div>
+<h3 class="lmn">Tech Stack Guide 2026</h3>
+<p class="lmd">Complete guide to choosing the right technology stack for your next project.</p>
+<a href="mailto:workaizora@gmail.com?subject=Tech Stack Guide Request" class="lmb">Download Free →</a>
+</div>
+<div class="lmc">
+<div class="lmii">🎨</div>
+<h3 class="lmn">UI/UX Design Templates</h3>
+<p class="lmd">Professional Figma templates for landing pages, dashboards, and mobile apps.</p>
+<a href="mailto:workaizora@gmail.com?subject=Design Templates Request" class="lmb">Get Templates →</a>
+</div>
+<div class="lmc">
+<div class="lmii">🤖</div>
+<h3 class="lmn">AI Automation Playbook</h3>
+<p class="lmd">Step-by-step guide to implementing AI automation in your business workflows.</p>
+<a href="mailto:workaizora@gmail.com?subject=AI Playbook Request" class="lmb">Claim Free Copy →</a>
+</div>
+<div class="lmc">
+<div class="lmii">💡</div>
+<h3 class="lmn">Startup Tech Checklist</h3>
+<p class="lmd">Essential technology decisions every startup founder needs to make.</p>
+<a href="mailto:workaizora@gmail.com?subject=Startup Checklist Request" class="lmb">Download Now →</a>
+</div>
+<div class="lmc">
+<div class="lmii">📱</div>
+<h3 class="lmn">App Launch Strategy</h3>
+<p class="lmd">Proven strategies to successfully launch and market your mobile application.</p>
+<a href="mailto:workaizora@gmail.com?subject=App Launch Strategy Request" class="lmb">Get Strategy →</a>
+</div>
+<div class="lmc">
+<div class="lmii">⚡</div>
+<h3 class="lmn">Free 30-Min Consultation</h3>
+<p class="lmd">Schedule a free strategy call to discuss your project and get expert advice.</p>
+<a href="https://wa.me/918989659008?text=Hi%20Aizora%2C%20I'd%20like%20to%20schedule%20a%20free%20consultation" class="lmb">Book Your Slot →</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="process" class="sp">
+<div class="ct">
+<div class="tc rv">
+<div class="stg">How We Work</div>
+<h2 class="sti2">Our Proven Process</h2>
+<p class="ss">From initial consultation to final deployment, we follow a streamlined process that ensures quality and speed.</p>
+</div>
+<div class="pg rv" style="margin-top:3rem;">
+<div class="pc">
+<div class="pn">1</div>
+<div class="pii">🎯</div>
+<h3 class="pn2">Discovery & Planning</h3>
+<p class="pd">We understand your vision, define requirements, and create a detailed roadmap for success.</p>
+</div>
+<div class="pc">
+<div class="pn">2</div>
+<div class="pii">🎨</div>
+<h3 class="pn2">Design & Prototype</h3>
+<p class="pd">Our designers craft beautiful interfaces and interactive prototypes for your approval.</p>
+</div>
+<div class="pc">
+<div class="pn">3</div>
+<div class="pii">⚙️</div>
+<h3 class="pn2">Development & Testing</h3>
+<p class="pd">Our developers build your solution using best practices with rigorous quality assurance.</p>
+</div>
+<div class="pc">
+<div class="pn">4</div>
+<div class="pii">🚀</div>
+<h3 class="pn2">Launch & Support</h3>
+<p class="pd">We deploy your project and provide ongoing support to ensure continued success.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="testi" class="sp">
+<div class="ct">
+<div class="tc rv">
+<div class="stg">Client Success</div>
+<h2 class="sti2">What Our Clients Say</h2>
+<p class="ss">Real feedback from businesses we've helped transform through technology.</p>
+</div>
+<div class="tgrid rv" style="margin-top:3rem;">
+<div class="tc2">
+<div class="trt">⭐⭐⭐⭐⭐</div>
+<p class="tq">"Aizora transformed our business with an incredible AI chatbot that handles customer queries 24/7. Our support costs dropped by 65% while customer satisfaction soared. Highly recommended!"</p>
+<div class="ta">
+<div class="tav">S</div>
+<div>
+<div class="tan">Sarah Mitchell</div>
+<div class="tar">CEO, TechFlow Solutions</div>
+</div>
+</div>
+</div>
+<div class="tc2">
+<div class="trt">⭐⭐⭐⭐⭐</div>
+<p class="tq">"We needed a complex e-commerce platform built fast. Aizora delivered beyond expectations - beautiful design, smooth functionality, and launched in just 6 weeks. Sales are up 300%!"</p>
+<div class="ta">
+<div class="tav">M</div>
+<div>
+<div class="tan">Michael Chen</div>
+<div class="tar">Founder, Urban Style Co.</div>
+</div>
+</div>
+</div>
+<div class="tc2">
+<div class="trt">⭐⭐⭐⭐⭐</div>
+<p class="tq">"The mobile app Aizora built for us is stunning and performs flawlessly. Their team understood our vision perfectly and delivered a product our users absolutely love. True professionals!"</p>
+<div class="ta">
+<div class="tav">R</div>
+<div>
+<div class="tan">Raj Patel</div>
+<div class="tar">Product Manager, FitLife</div>
+</div>
+</div>
+</div>
+<div class="tc2">
+<div class="trt">⭐⭐⭐⭐⭐</div>
+<p class="tq">"Outstanding work on our SaaS platform. Aizora's expertise in cloud architecture and modern frameworks helped us scale from 100 to 5000 users seamlessly. Worth every penny!"</p>
+<div class="ta">
+<div class="tav">E</div>
+<div>
+<div class="tan">Emily Rodriguez</div>
+<div class="tar">CTO, DataSync Pro</div>
+</div>
+</div>
+</div>
+<div class="tc2">
+<div class="trt">⭐⭐⭐⭐⭐</div>
+<p class="tq">"Professional, responsive, and incredibly talented. Aizora built our company website and integrated advanced analytics that helped us understand our customers better. Couldn't be happier!"</p>
+<div class="ta">
+<div class="tav">J</div>
+<div>
+<div class="tan">James Wilson</div>
+<div class="tar">Marketing Director, GrowthHub</div>
+</div>
+</div>
+</div>
+<div class="tc2">
+<div class="trt">⭐⭐⭐⭐⭐</div>
+<p class="tq">"The AI automation system Aizora developed saved us countless hours each week. Their innovative approach and attention to detail made the entire process smooth and enjoyable. Highly recommended!"</p>
+<div class="ta">
+<div class="tav">L</div>
+<div>
+<div class="tan">Lisa Thompson</div>
+<div class="tar">Operations Head, BizOps Inc.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="cta" class="sp">
+<div class="cw">
+<h2 class="ctit rv">Ready to Transform Your Business?</h2>
+<p class="cs rv">Let's build something amazing together. Get a free quote and consultation for your next project.</p>
+<div class="cemail rv">
+<input type="email" class="ei" id="ei" placeholder="Enter your email..."/>
+<button class="esub" onclick="sE()">Get Free Quote</button>
+</div>
+<div class="em" id="em"></div>
+<div class="csoc rv">
+<a href="https://wa.me/918989659008?text=Hi%20Aizora%2C%20I'd%20like%20to%20discuss%20a%20project" class="csl" title="WhatsApp">💬</a>
+<a href="mailto:workaizora@gmail.com" class="csl" title="Email">✉️</a>
+<a href="#" class="csl" title="LinkedIn">💼</a>
+<a href="#" class="csl" title="Instagram">📸</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="fg">
+<div>
+<div class="fch2">
+<svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<polygon points="30,20 50,60 10,60" fill="#1d6fef"/>
+<text x="60" y="68" font-family="Syne, sans-serif" font-size="42" font-weight="800" fill="#0d1117">A</text>
+</svg>
+AIZORA
+</div>
+<p class="fcp">Building tomorrow's technology today. We transform visionary ideas into powerful digital solutions that drive real business growth.</p>
+<p class="fcp" style="margin-top:.5rem;">🌍 Serving clients in 12+ countries<br/>⚡ 50+ successful projects delivered<br/>🚀 2-8 weeks average delivery time</p>
+</div>
+<div>
+<div class="fch4">Services</div>
+<ul class="ful">
+<li><a href="#services">App Development</a></li>
+<li><a href="#services">AI Automation</a></li>
+<li><a href="#services">Web Development</a></li>
+<li><a href="#services">Chatbots & Voice AI</a></li>
+<li><a href="#services">E-Commerce</a></li>
+<li><a href="#services">SaaS Development</a></li>
+</ul>
+</div>
+<div>
+<div class="fch4">Company</div>
+<ul class="ful">
+<li><a href="#markets">Global Markets</a></li>
+<li><a href="#viral">Our Work</a></li>
+<li><a href="#process">Our Process</a></li>
+<li><a href="#testi">Client Reviews</a></li>
+<li><a href="mailto:workaizora@gmail.com">Contact Us</a></li>
+<li><a href="#magnets">Free Resources</a></li>
+</ul>
+</div>
+<div>
+<div class="fch4">Contact</div>
+<ul class="ful">
+<li><a href="mailto:workaizora@gmail.com">workaizora@gmail.com</a></li>
+<li><a href="https://wa.me/918989659008">+91 8989659008</a></li>
+<li><a href="#cta">Schedule a Call</a></li>
+<li><a href="#">LinkedIn</a></li>
+<li><a href="#">Instagram</a></li>
+</ul>
+</div>
+</div>
+<div class="fb">
+<p>© 2026 Aizora Tech Agency · All rights reserved</p>
+<div class="fst"><span class="fsd"></span>All systems operational</div>
+<p>🇮🇳 India · Global Delivery · USD/INR Accepted</p>
+</div>
+</footer>
+
+<script>
+// Scroll
+window.addEventListener("scroll",()=>{const p=document.documentElement.scrollTop/(document.documentElement.scrollHeight-innerHeight)*100;document.getElementById("spb").style.width=p+"%";document.getElementById("mn").classList.toggle("sc",scrollY>60);});
+// Mobile
+let mo=false;function tM(){mo=!mo;document.getElementById("mmenu").classList.toggle("open",mo);}function cM(){mo=false;document.getElementById("mmenu").classList.remove("open");}
+// Reveal
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add("vs");}),{threshold:.05,rootMargin:"50px"});
+document.querySelectorAll(".rv,.rl,.rr").forEach(el=>ro.observe(el));
+// Show hero elements immediately
+setTimeout(()=>document.querySelectorAll("#hero .rv, #hero .rl, #hero .rr").forEach(el=>el.classList.add("vs")),100);
+// Fallback: show all elements after 2 seconds if not visible
+setTimeout(()=>document.querySelectorAll(".rv,.rl,.rr").forEach(el=>el.classList.add("vs")),2000);
+// Count up
+const co=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){const n=x.target.querySelector(".sn");if(!n||n.dataset.d)return;n.dataset.d="1";const t=parseInt(n.dataset.c),s=n.dataset.s||"";let cu=0;const inc=t/55;const ti=setInterval(()=>{cu+=inc;if(cu>=t){cu=t;clearInterval(ti);}n.textContent=Math.floor(cu)+s;},20);co.unobserve(x.target);}},{threshold:.5});
+document.querySelectorAll(".sti").forEach(el=>co.observe(el));
+// Typewriter
+const words=["Digital Future","Mobile Apps","AI Automation","Web Solutions","Chatbot Systems","SaaS Products","E-Commerce Stores","Your Success Story"];
+let wi=0,ci=0,del=false;const tw=document.getElementById("tw");
+function tp(){const w=words[wi];if(!del){tw.textContent=w.substring(0,ci+1);ci++;if(ci===w.length){del=true;setTimeout(tp,1800);return;}}else{tw.textContent=w.substring(0,ci-1);ci--;if(ci===0){del=false;wi=(wi+1)%words.length;}}setTimeout(tp,del?55:85);}tp();
+// Email
+function sE(){const i=document.getElementById("ei"),m=document.getElementById("em");if(!i.value||!i.value.includes("@")){m.textContent="⚠️ Please enter a valid email address";m.style.color="var(--a4)";return;}m.textContent="🎉 Perfect! We'll send your quote within 24 hours.";m.style.color="var(--a2)";i.value="";setTimeout(()=>m.textContent="",5000);}
+document.getElementById("ei").addEventListener("keydown",e=>{if(e.key==="Enter")sE();});
+// Smooth scroll
+document.querySelectorAll("a[href^=\"#\"]").forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();t.scrollIntoView({behavior:"smooth",block:"start"});}}));
+</script>
+</body>
+</html>

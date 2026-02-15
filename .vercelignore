@@ -1,0 +1,13 @@
+# Documentation (not needed for deployment)
+README.md
+DEPLOYMENT.md
+QUICKSTART.md
+GITHUB-VERCEL-GUIDE.md
+
+# Git files
+.git
+.gitignore
+
+# Package files (not needed for static site)
+package.json
+package-lock.json
